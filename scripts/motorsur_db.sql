@@ -19,6 +19,8 @@ SET time_zone = "+00:00";
 
 --
 -- Base de datos: `motorsur_db`
+CREATE DATABASE IF NOT EXISTS motorsur_db CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
+USE motorsur_db;
 --
 
 -- --------------------------------------------------------
