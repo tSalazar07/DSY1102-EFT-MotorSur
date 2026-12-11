@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.motorsur.controller.MainController"
+      spacing="10" prefWidth="1120" prefHeight="600" style="-fx-font-size: 13px;">
+    <padding>
+        <Insets top="12" right="14" bottom="12" left="14"/>
+    </padding>
+
+    <Label text="Taller Mecánico MotorSur — Gestión de Vehículos y Propietarios"
+           style="-fx-font-size: 17px; -fx-font-weight: bold;"/>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+
+
+        <Tab text="Gestión de Vehículos">
+            <HBox spacing="14">
+                <padding>
+                    <Insets top="10" right="6" bottom="6" left="6"/>
+                </padding>
+
+
+                <ScrollPane fitToWidth="true" prefWidth="350" minWidth="350"
+                            style="-fx-background-color: transparent;">
+                    <VBox spacing="6">
+                        <padding>
+                            <Insets top="4" right="8" bottom="4" left="4"/>
+                        </padding>
+
+                        <Label text="Datos del vehículo" style="-fx-font-weight: bold;"/>
+                        <GridPane hgap="8" vgap="5">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="105"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+                            <Label text="Tipo vehículo" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbTipoVehiculo" promptText="Seleccione tipo" maxWidth="Infinity"
+                                      onAction="#onCambioTipoVehiculo"
+                                      GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Patente" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPatente" promptText="Ej: ABCD-12"
+                                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <Label text="Marca" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtMarca" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Modelo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtModelo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <Label text="Año" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtAnio" promptText="Ej: 2022"
+                                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Estado" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbEstado" promptText="Seleccione estado" maxWidth="Infinity"
+                                      GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                            <Label text="Propietario" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbPropietario" promptText="Seleccione propietario" maxWidth="Infinity"
+                                      GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                            <Label text="Fecha ingreso" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                            <DatePicker fx:id="dpFechaIngreso" maxWidth="Infinity"
+                                        GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <Separator/>
+                        <Label text="Datos específicos según tipo" style="-fx-font-weight: bold;"/>
+                        <GridPane hgap="8" vgap="5">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="105"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+
+
+                            <Label text="Puertas (Auto)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtPuertas" promptText="Ej: 4"
+                                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Combustible" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cbCombustible" promptText="Seleccione" maxWidth="Infinity"
+                                      GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                            <!-- Motocicleta -->
+                            <Label text="Cilindrada (cc)" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCilindrada" promptText="Ej: 300"
+                                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                            <Label text="Tipo moto" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtTipoMoto" promptText="Ej: Naked, Enduro"
+                                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                            <!-- Camión -->
+                            <Label text="Toneladas" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtToneladas" promptText="Ej: 12.5"
+                                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                            <Label text="Cant. ejes" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtEjes" promptText="Ej: 3"
+                                       GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <Separator/>
+                        <HBox spacing="8">
+                            <Button fx:id="btnRegistrarVehiculo" text="Registrar" defaultButton="true"
+                                    prefWidth="140" onAction="#onRegistrarVehiculo"/>
+                            <Button fx:id="btnCancelarVehiculo" text="Cancelar edición"
+                                    onAction="#onCancelarVehiculo"/>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <HBox spacing="8" alignment="CENTER_LEFT">
+                        <TextField fx:id="txtBuscarVehiculo" promptText="Buscar por patente, marca, modelo o propietario..."
+                                   HBox.hgrow="ALWAYS" onKeyReleased="#onFiltrarVehiculos"/>
+                        <ComboBox fx:id="cbFiltroTipo" prefWidth="145" onAction="#onFiltrarVehiculos"/>
+                        <ComboBox fx:id="cbFiltroEstado" prefWidth="165" onAction="#onFiltrarVehiculos"/>
+                        <Button text="Limpiar filtros" onAction="#onLimpiarFiltros"/>
+                    </HBox>
+
+                    <TableView fx:id="tablaVehiculos" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colPatente" text="Patente" prefWidth="85"/>
+                            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="95"/>
+                            <TableColumn fx:id="colMarca" text="Marca" prefWidth="90"/>
+                            <TableColumn fx:id="colModelo" text="Modelo" prefWidth="95"/>
+                            <TableColumn fx:id="colAnio" text="Año" prefWidth="55"/>
+                            <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                            <TableColumn fx:id="colPropietario" text="Propietario" prefWidth="130"/>
+                            <TableColumn fx:id="colDetalle" text="Detalle específico" prefWidth="135"/>
+                        </columns>
+                    </TableView>
+
+                    <HBox spacing="8">
+                        <Button text="Editar seleccionado" onAction="#onEditarVehiculo"/>
+                        <Button text="Eliminar seleccionado" onAction="#onEliminarVehiculo"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </Tab>
+
+        <Tab text="Gestión de Propietarios">
+            <HBox spacing="16">
+                <padding>
+                    <Insets top="12" right="8" bottom="8" left="8"/>
+                </padding>
+
+                <!-- Formulario Propietario -->
+                <VBox spacing="10" prefWidth="330" minWidth="330">
+                    <Label text="Datos del propietario" style="-fx-font-weight: bold;"/>
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints minWidth="90"/>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                        </columnConstraints>
+
+                        <Label text="RUT" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtRut" promptText="Ej: 12.345.678-9"
+                                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                        <Label text="Nombre" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtNombreProp" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Teléfono" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtTelefono" promptText="Ej: +56912345678"
+                                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Correo" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="txtCorreo" promptText="correo@ejemplo.cl"
+                                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <Separator/>
+                    <HBox spacing="8">
+                        <Button fx:id="btnRegistrarProp" text="Registrar"
+                                prefWidth="140" onAction="#onRegistrarPropietario"/>
+                        <Button fx:id="btnCancelarProp" text="Cancelar edición"
+                                onAction="#onCancelarPropietario"/>
+                    </HBox>
+                </VBox>
+
+                <VBox spacing="8" HBox.hgrow="ALWAYS">
+                    <TableView fx:id="tablaPropietarios" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colRut" text="RUT" prefWidth="120"/>
+                            <TableColumn fx:id="colNombreProp" text="Nombre completo" prefWidth="220"/>
+                            <TableColumn fx:id="colTelefono" text="Teléfono" prefWidth="140"/>
+                            <TableColumn fx:id="colCorreo" text="Correo electrónico" prefWidth="220"/>
+                        </columns>
+                    </TableView>
+                    <HBox spacing="8">
+                        <Button text="Editar seleccionado" onAction="#onEditarPropietario"/>
+                        <Button text="Eliminar seleccionado" onAction="#onEliminarPropietario"/>
+                    </HBox>
+                </VBox>
+            </HBox>
+        </Tab>
+
+    </TabPane>
+
+    <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="32" wrapText="true"
+           style="-fx-padding: 6; -fx-background-color: #f4f4f4; -fx-border-color: #cccccc;"/>
+</VBox>
